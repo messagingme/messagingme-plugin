@@ -22,7 +22,7 @@ Les questions de découverte :
 
 Son outil : quand le besoin passe par son agenda, demandez quel outil la personne utilise, et avec quelle offre, puis lisez sa ligne dans `outils-du-client.md`, dans le dossier de cette compétence, avant de proposer un niveau : elle dit comment le brancher, et ce qu’il ne sait pas faire.
 
-#### Niveau 1 : Simple. Offre Solo (15 € HT par mois, sans essai)
+#### Niveau 1 : Simple. Offre Solo (15 € HT par mois, essai de 7 jours sans carte)
 
 - La solution : Vous importez le fichier de vos rendez-vous à venir, exporté de votre outil ; avant chacun (la veille, par exemple), le client reçoit un rappel WhatsApp avec deux boutons, « Je confirme » et « Je dois annuler », et une annulation arrive à votre équipe.
 - Les prérequis, chacun vérifié par sa lecture :
@@ -44,7 +44,7 @@ Son outil : quand le besoin passe par son agenda, demandez quel outil la personn
   - Une échéance déjà passée n’envoie rien : un rendez-vous connu après l’heure de son rappel n’en reçoit pas.
   - Un client qui a répondu STOP ne reçoit plus aucun rappel, et un rappel ne part pas tant que l’équipe tient la conversation du client : il y renonce après un court délai.
   - Chaque client compte dans la limite de contacts de l’offre : un fichier qui la dépasserait n’entre pas, et un client reçu au-delà n’a ni fiche ni rappel.
-  - Avec un budget mensuel des messages WhatsApp, un rappel facturé qui le dépasserait ne part pas, jusqu’au 1er du mois suivant ou à un budget relevé.
+  - À dire seulement si `get_message_budget` montre un budget posé qui s’applique (amount_eur renseigné, et number_billing à card : le numéro payé par carte chez Meta) : un rappel facturé qui dépasserait le budget mensuel des messages WhatsApp ne part pas, jusqu’au 1er du mois suivant ou à un budget relevé.
 - Pour le retoucher seul : la fiche d’aide « Lancer un scénario tout seul, sans campagne », dans l’aide de la console.
 - Ce qu’il pose :
   - l’étiquette `rdv_confirme`, lue par le filtre de la liste des contacts où l’équipe voit qui viendra.
@@ -131,7 +131,7 @@ Son outil : quand le besoin passe par son agenda, demandez quel outil la personn
 }
 ```
 
-#### Niveau 2 : Branché. Offre Solo (15 € HT par mois, sans essai)
+#### Niveau 2 : Branché. Offre Solo (15 € HT par mois, essai de 7 jours sans carte)
 
 - La solution : Votre agenda en ligne ou votre logiciel prévient Messaging Me de chaque rendez-vous pris, déplacé ou annulé, lui-même ou par Make, n8n ou Zapier : la date arrive seule sur la fiche du client, le même rappel part sans fichier à importer, et un rendez-vous annulé dans l’outil n’en reçoit pas.
 - Les prérequis, chacun vérifié par sa lecture :
@@ -154,7 +154,7 @@ Son outil : quand le besoin passe par son agenda, demandez quel outil la personn
   - Une échéance déjà passée n’envoie rien : un rendez-vous connu après l’heure de son rappel n’en reçoit pas.
   - Un client qui a répondu STOP ne reçoit plus aucun rappel, et un rappel ne part pas tant que l’équipe tient la conversation du client : il y renonce après un court délai.
   - Chaque client compte dans la limite de contacts de l’offre : un fichier qui la dépasserait n’entre pas, et un client reçu au-delà n’a ni fiche ni rappel.
-  - Avec un budget mensuel des messages WhatsApp, un rappel facturé qui le dépasserait ne part pas, jusqu’au 1er du mois suivant ou à un budget relevé.
+  - À dire seulement si `get_message_budget` montre un budget posé qui s’applique (amount_eur renseigné, et number_billing à card : le numéro payé par carte chez Meta) : un rappel facturé qui dépasserait le budget mensuel des messages WhatsApp ne part pas, jusqu’au 1er du mois suivant ou à un budget relevé.
 - Pour le retoucher seul : la fiche d’aide « Recevoir des données par webhook » (https://app.messagingme.fr/aide/recevoir-des-donnees-par-webhook/).
 - Ce qu’il pose :
   - l’étiquette `rdv_confirme`, lue par le filtre de la liste des contacts où l’équipe voit qui viendra.
@@ -262,7 +262,7 @@ Son outil : quand le besoin passe par son agenda, demandez quel outil la personn
 }
 ```
 
-#### Niveau 3 : Retour dans l’outil. Offre Solo (15 € HT par mois, sans essai)
+#### Niveau 3 : Retour dans l’outil. Offre Solo (15 € HT par mois, essai de 7 jours sans carte)
 
 - La solution : Le rappel du niveau 1 ou 2, et la réponse du client repart vers votre outil : quand il confirme ou annule, Messaging Me appelle l’API de votre agenda, ou Make, n8n ou Zapier qui la relaie, et le rendez-vous y est marqué confirmé ou libéré, sans ressaisie.
 - Les prérequis, chacun vérifié par sa lecture :
